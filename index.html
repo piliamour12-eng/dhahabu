@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Maswali na Majibu: Zaka Kwa Ujumla | FAQ za Kujifunza</title>
+    <meta name="description" content="Ukurasa huu unakusanya maswali muhimu kuhusu zaka: inamaanisha nini, jinsi ya kutoa, asilimia, baraka, na majibu ya kina kwa mtindo wa kisasa.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #fefaf5;
+            color: #1e2a24;
+            line-height: 1.5;
+        }
+
+        /* background pattern laini */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#e6d9c6 1px, transparent 1px);
+            background-size: 32px 32px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        /* kichwa cha kuvutia */
+        .header {
+            text-align: center;
+            margin-bottom: 2.8rem;
+        }
+
+        .badge {
+            background: #e9b35f20;
+            color: #b1621a;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(2px);
+        }
+
+        h1 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1f4d2e, #c27e2e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.8rem;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #4a5b4e;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* sehemu ya maswali - mwonekano wa kisasa */
+        .faq-section {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 0.2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-card {
+            background: white;
+            border-radius: 1.5rem;
+            transition: all 0.2s ease;
+            border: 1px solid #f0e4d4;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .faq-question {
+            padding: 1.3rem 1.8rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #2c442e;
+            background: white;
+            transition: background 0.2s;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            background: #fbf6ed;
+        }
+
+        .faq-question h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2a5236;
+            letter-spacing: -0.2px;
+            margin: 0;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .faq-icon {
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: #c2802c;
+            transition: transform 0.2s;
+            min-width: 28px;
+            text-align: center;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            background: #fefcf8;
+            border-top: 0px solid #ecdfcf;
+        }
+
+        .faq-card.active .faq-answer {
+            max-height: 650px;
+            border-top: 1px solid #ecdbbf;
+        }
+
+        .answer-content {
+            padding: 1rem 1.8rem 1.6rem 1.8rem;
+            color: #2b3b30;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .answer-content p {
+            margin-bottom: 0.8rem;
+        }
+
+        .answer-content strong {
+            color: #b5671a;
+        }
+
+        .verse {
+            background: #f6efdf;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            margin: 0.8rem 0;
+            font-style: italic;
+            border-left: 4px solid #e2ac6c;
+            font-size: 0.95rem;
+        }
+
+        /* counter / stats */
+        .stats-banner {
+            background: linear-gradient(115deg, #1e402c 0%, #2f6642 100%);
+            border-radius: 1.8rem;
+            padding: 1.2rem 1.8rem;
+            margin: 2rem 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            color: white;
+            align-items: center;
+        }
+
+        .stat {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .highlight {
+            background: #f2e1c0;
+            border-radius: 2rem;
+            padding: 0.2rem 0.7rem;
+            color: #5e3a1f;
+            font-weight: 600;
+        }
+
+        /* search box */
+        .search-wrapper {
+            margin: 1.2rem 0 1.8rem;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            border: 2px solid #e9dbc9;
+            border-radius: 2rem;
+            background: white;
+            transition: 0.2s;
+            outline: none;
+            font-family: inherit;
+        }
+
+        #searchInput:focus {
+            border-color: #c2802c;
+            box-shadow: 0 0 0 3px #f6dbc0;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #8b765a;
+            font-style: italic;
+        }
+
+        /* footer */
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            color: #6b5a48;
+            border-top: 1px solid #e7d9cb;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1.2rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .faq-question {
+                padding: 1rem 1.2rem;
+            }
+            .faq-question h3 {
+                font-size: 1rem;
+            }
+            .answer-content {
+                padding: 0.8rem 1.2rem 1.2rem;
+            }
+            .stats-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        button:focus, .faq-question:focus-visible {
+            outline: 2px solid #e2ac6c;
+            border-radius: 2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">📖 Maswali Yanayoulizwa Mara kwa Mara</div>
+        <h1>Maswali kuhusu Zaka 📌</h1>
+        <p class="subhead">Jibu la maswali ya kawaida, ya kina na yenye msingi wa Biblia kuhusu zaka kwa ujumla. Pata ufahamu na uamuzi sahihi.</p>
+    </div>
+
+    <!-- tafuta maswali -->
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="🔍 Tafuta swali au jibu ... mfano: asilimia, baraka, agano, n.k." autocomplete="off">
+    </div>
+
+    <!-- Sehemu ya maswali yote (12+ maswali muhimu) -->
+    <div class="faq-section">
+        <div class="faq-list" id="faqList">
+            <!-- Maswali yatajazwa kwa JS au kuandikwa kwa HTML tuli, lakini tutaweka muundo tuli kwa utendaji bora na kufanya upya wa tafuta -->
+            <!-- Kila swali limeandikwa moja kwa moja; lakini kwa urahisi, tutaweka wote kwenye html ili kurahisisha tafuta na utendaji-->
+        </div>
+    </div>
+
+    <div class="stats-banner">
+        <div class="stat"><span class="stat-number">10%</span> <span>Asilimia ya zaka katika Agano la Kale</span></div>
+        <div class="stat"><span class="stat-number">🌾</span> <span>Baraka ya Mungu kwa watoaji</span></div>
+        <div class="stat"><span class="stat-number">❤️</span> <span>Moyo wa furaha ndio kiini</span></div>
+    </div>
+
+    <footer>
+        <p>🧾 Maswali haya yamekusanywa kwa lengo la kuelimisha na kutoa majibu sahihi kuhusu zaka kwa ujumla. Chanzo kikuu: Biblia na mafundisho ya Kikristo.</p>
+        <p style="margin-top: 8px;">📖 “Mheni Bwana kwa mali zako na kwa mazao ya kwanza ya mapato yako yote.” — Methali 3:9</p>
+    </footer>
+</div>
+
+<script>
+    // Data ya maswali na majibu yote yaliyopangwa kitaalamu
+    const faqData = [
+        {
+            question: "Zaka ni nini kwa ufupi?",
+            answer: "<p><strong>Zaka</strong> inamaanisha sehemu ya kumi (10%) ya mapato, mazao, au faida yoyote tunayomrejeshea Mungu kama ishara ya kumtambua kuwa ndiye mtoaji wa yote. Ni tendo la ibada, utiifu, na tumaini kwa Mungu. Zaka haikuwa tu sheria bali mfano wa imani tangu Ibrahimu.</p>"
+        },
+        {
+            question: "Zaka imetajwa wapi kwenye Biblia mara ya kwanza?",
+            answer: "<p>Zaka imetajwa kwanza katika <strong>Mwanzo 14:18-20</strong> ambapo Ibrahimu alimpa Melkizedeki, kuhani wa Mungu Aliye Juu, sehemu ya kumi ya nyara zake. Kabla ya sheria ya Musa, Ibrahimu alitoa zaka kwa imani. Pia Yakobo aliahidi zaka Mwanzo 28:22.</p><div class='verse'>“Akampa ile sehemu ya kumi ya vyote.” (Mwanzo 14:20)</div>"
+        },
+        {
+            question: "Je, Wakristo wanatakiwa kutoa zaka leo?",
+            answer: "<p>Wengi wa wataalamu wa Biblia wanasema <strong>kanuni ya zaka</strong> haiitwi kwa lazima ya kisheria, lakini ni mfano mzuri wa kumheshimu Mungu kwa mali zetu. Katika Agano Jipya, tunahimizwa kutoa kwa ukarimu na moyo wa furaha (2 Wakorintho 9:7). Hata hivyo, zaka inabaki kuwa kiwango cha busara kwa wengi kuanzia humo. Yesu alisema ‘mlazimika kutenda hizi (haki, rehema, na uaminifu) wala hamkuacha zile’ (Mathayo 23:23).</p>"
+        },
+        {
+            question: "Asilimia ngapi ni zaka? Je, ni lazima iwe 10%?",
+            answer: "<p>Ndiyo, neno 'zaka' lenyewe linamaanisha <strong>asilimia kumi</strong>. Agano la Kale linaelekeza kutoa 10% ya mazao na mifugo. Kwa leo, wengi wanatumia kanuni ile ile kwa mapato yao. Hata hivyo, kama mtu hawezi kwa muda kufikia 10%, anapaswa kuanzia popote na kukua katika neema ya kutoa. Mungu anatazama uaminifu si kiasi pekee.</p>"
+        },
+        {
+            question: "Je, nikitoa zaka nitabarikiwa kifedha?",
+            answer: "<p>Biblia inasema katika Malaki 3:10-12 kwamba Mungu atawamiminia baraka wanaozileta zaka. Baraka hizo si kila mara za kifedha tu, bali pia amani, ulinzi, na ustawi wa kiroho. Lakini hakuna uhakika wa kuwa tajiri; badala yake zaka inafungua milango ya kumwamini Mungu kama mtoaji. Wengi wanashuhudia kuwa Mungu huwapa uwezo wa kutosheka na kustawi.</p><div class='verse'>“Niwafungulie madirisha ya mbinguni na kuwamiminia baraka hata isipate nafasi.” (Malaki 3:10)</div>"
+        },
+        {
+            question: "Nitoa zaka kwenye kanisa gani ikiwa nahudhuria makanisa mengi?",
+            answer: "<p>Wataalamu wanapendekeza kutoa zaka kwenye kanisa lako la nyumbani (local church) ambalo linakulisha kiroho na linawajibika kukuelekeza. Lakini pia unaweza kugawa sehemu ya zaka kwa ajili ya kazi za kimishenari na kusaidia maskini. Kanuni ya Biblia ni kwamba nyumba ya hazina iwe mahali pa kuhudumia watu wa Mungu (Malaki 3:10). Ni muhimu kuomba hekima.</p>"
+        },
+        {
+            question: "Kuna tofauti gani kati ya zaka na sadaka?",
+            answer: "<p><strong>Zaka</strong> ni sehemu ya kumi iliyowekwa wakfu kwa Mungu ni kama 'wake Bwana'. <strong>Sadaka</strong> ni kutoa zaidi ya zaka kwa hiari, kwa shukrani au mahitaji maalum. Zaka inaonyesha utii na kumtawala Mungu juu ya yote; sadaka inaonyesha ukarimu na upendo. Zaka inatangulizwa, na sadaka hufuata kwa moyo wa furaha.</p>"
+        },
+        {
+            question: "Je, nitoa zaka kwa mapato halisi kabla au baada ya kukata kodi?",
+            answer: "<p>Hakuna agizo maalum la Biblia kuhusu kodi, lakini kanuni ya 'mazao ya kwanza' inaweza kukusaidia. Wengi huchagua kutoa zaka kwa mapato yote kabla ya kukatoa kodi, wengine baada ya kodi. Lengo ni kutoa kwa moyo wa uaminifu na kumtukuza Mungu. Unaweza kumwuliza Bwana kwa maombi; ushirikiane na mchungaji wako kwa ushauri.</p>"
+        },
+        {
+            question: "Nina deni kubwa, je, ni lazima nitoa zaka kwanza?",
+            answer: "<p>Wakristo wengi wanashauri kutoa zaka hata ukiwa na deni, kwa kuwa ni ishara ya kumwamini Mungu kuliko madeni. Hata hivyo, kuna mitazamo inayosema punguza kiwango kwa muda na ulipe deni haraka, lakini usiache kabisa kutoa. Mungu anaweza kukupa hekima ya kulipa deni na wakati huo huo kutoa kwa imani. Tafuta mwongozo wa Roho Mtakatifu.</p>"
+        },
+        {
+            question: "Je, mtu asiye na kazi anapaswa kutoa zaka?",
+            answer: "<p>Zaka haitokani na mapato tu bali pia na thamani yoyote. Mungu anathamini moyo wa kutoa. Kama huna mapato ya pesa, unaweza kutoa zaka kwa wakati wako, vipaji, au kusaidia kwa njia za vitendo. Hata hivyo, watoao zaka kutokana na upungufu huwa wanabarikiwa kwa neema ya kutosheleka. Funzo: mjane maskini aliyetoa senti mbili alisifiwa na Yesu sana (Marko 12:41-44).</p>"
+        },
+        {
+            question: "Je, zaka inapaswa kutolewa kwa pesa taslimu au vingine?",
+            answer: "<p>Katika Biblia, zaka ilitolewa kwa mazao, mifugo, na bidhaa. Leo, tunaweza kutoa kwa pesa, lakini pia kwa vitu vya thamani ikiwa inasaidia huduma ya Mungu. Mwelekeo wa kawaida ni kwa fedha, lakini ukibebewa hekima, unaweza kutoa kwa mfano hisa, zawadi, au mali. Muhimu ni kuleta zaka kwake Mungu kwa utakatifu.</p>"
+        },
+        {
+            question: "Zaka ya nyakati za Agano Jipya: ni sehemu ya neema?",
+            answer: "<p>Ndiyo, zaka inaweza kuwa sehemu ya utumishi wa neema. Ingawa hakuna amri kali ‘lazima utoe zaka 10%’ katika Agano Jipya, kanisa la awali lilifanya mikutano ya kutoa kwa ukarimu. Paulo alifundisha kutoa kwa kadiri ya kufaulu, lakini alithibitisha kutoa mara kwa mara. Zaka inasaidia kudumisha utaratibu na ushirikiano. Hatimaye, tunapaswa kuongozwa na Roho, zikiwemo kanuni za kumheshimu Mungu na kutoa kwa furaha.</p><div class='verse'>“Kila mtu na atoe kama alivyoazimia moyoni mwake, wala si kwa uchungu wala kwa lazima.” (2 Wakorintho 9:7)</div>"
+        },
+        {
+            question: "Ninawezaje kuanza kutoa zaka ikiwa sijawahi?",
+            answer: "<p>Anza kwa maombi na kujitolea kumtegemea Mungu. Hesabu kipato chako, kisha amua kutoa asilimia 10% au kiwango chochote unachoona kitaweza kwa imani. Weka zaka kando kabla ya matumizi mengine. Hakikisha unatoa kwenye kanisa au huduma inayohehimisha Mungu. Utaona jinsi Mungu anavyoaminika na kutoa baraka za ajabu za kiroho na mshangao.</p>"
+        }
+    ];
+
+    // render maswali yote
+    const faqListContainer = document.getElementById('faqList');
+    let activeCard = null;  // kwa ajili ya kudhibiti kufungua mmoja kwa wakati? (tutafanya kila swali liweze kufunguka/kufungika kwa kujitegemea, lakini tufanye vizuri)
+
+    function renderFaqs(filterText = "") {
+        faqListContainer.innerHTML = "";
+        const lowerFilter = filterText.toLowerCase();
+        const filtered = faqData.filter(item => 
+            item.question.toLowerCase().includes(lowerFilter) || 
+            item.answer.toLowerCase().includes(lowerFilter)
+        );
+
+        if(filtered.length === 0) {
+            faqListContainer.innerHTML = `<div class="no-results">❌ Hakuna swali linalolingana na "<strong>${escapeHtml(filterText)}</strong>". Jaribu neno jengine, kama 'zaka', 'asilimia', 'baraka'.</div>`;
+            return;
+        }
+
+        filtered.forEach((faq, idx) => {
+            const card = document.createElement('div');
+            card.className = 'faq-card';
+            card.setAttribute('data-idx', idx);
+            
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'faq-question';
+            questionDiv.setAttribute('role', 'button');
+            questionDiv.setAttribute('tabindex', '0');
+            questionDiv.setAttribute('aria-expanded', 'false');
+            
+            const title = document.createElement('h3');
+            title.innerText = faq.question;
+            
+            const iconSpan = document.createElement('span');
+            iconSpan.className = 'faq-icon';
+            iconSpan.innerText = '➕';
+            
+            questionDiv.appendChild(title);
+            questionDiv.appendChild(iconSpan);
+            
+            const answerDiv = document.createElement('div');
+            answerDiv.className = 'faq-answer';
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'answer-content';
+            contentDiv.innerHTML = faq.answer; // salama kwa html iliyopo 
+            answerDiv.appendChild(contentDiv);
+            
+            card.appendChild(questionDiv);
+            card.appendChild(answerDiv);
+            
+            // kubadilisha icon na kuleta active class
+            questionDiv.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isActive = card.classList.contains('active');
+                // Tunaweza kufunga mengine yote au la? Bora kwa usability tuache kila swali liwe independent
+                if(isActive) {
+                    card.classList.remove('active');
+                    iconSpan.innerText = '➕';
+                    questionDiv.setAttribute('aria-expanded', 'false');
+                } else {
+                    card.classList.add('active');
+                    iconSpan.innerText = '➖';
+                    questionDiv.setAttribute('aria-expanded', 'true');
+                }
+            });
+            
+            // kwa ufikivu wa keyboard
+            questionDiv.addEventListener('keydown', (e) => {
+                if(e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    questionDiv.click();
+                }
+            });
+            
+            faqListContainer.appendChild(card);
+        });
+    }
+
+    // Helper ya kuzuia xss kwenye search tu (kwa kuonyesha maandishi ya taarifa)
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // Tafuta kwa moja kwa moja
+    const searchInput = document.getElementById('searchInput');
+    let debounceTimer;
+    searchInput.addEventListener('input', function() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            renderFaqs(searchInput.value);
+        }, 250);
+    });
+
+    // render awali
+    renderFaqs("");
+
+    // Kwa urahisi funga au funga zote? Tunataka uzoefu mzuri, lakini hakuna haja ya kufunga zote kwa default, tayari ni closed.
+    // Optional: funga zote mwanzo
+    // Hili tayari limefanyika kwa kuwa hakuna class active mwanzoni.
+    // Pia kuhakikisha active iko sahihi kwenye icons baada ya kuchuja upya : tayari tunafunga upya
+</script>
+</body>
+</html>
